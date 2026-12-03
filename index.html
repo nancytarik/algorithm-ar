@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>درس الواقع المعزز | خوارزمية النجاح والرسوب</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    :root { --navy:#122c47; --teal:#007f86; --gold:#dda832; --cream:#f8fafb; }
+    *{box-sizing:border-box} body{margin:0; font-family:Tahoma,Arial,sans-serif;color:#fff;background:#0b1728;overflow:hidden}
+    .bar{position:fixed;top:0;left:0;right:0;z-index:10;background:linear-gradient(90deg,#12334f,#087d85);padding:12px 15px;box-shadow:0 3px 16px #0006;text-align:center}
+    .bar strong{display:block;font-size:15px}.bar small{display:block;font-size:11px;margin-top:4px;opacity:.9}
+    .panel{position:fixed;bottom:12px;left:12px;right:12px;z-index:15;max-width:590px;margin:auto;border:1px solid #ffffff66;background:#102b42ed;border-radius:18px;padding:13px 14px;box-shadow:0 5px 30px #0008;backdrop-filter:blur(6px)}
+    .status{font-size:12px;color:#ffdf90;text-align:center;margin-bottom:9px;min-height:19px}
+    .intro{font-size:14px;line-height:1.6;margin:0 0 10px;text-align:center}
+    .actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+    button{font-family:inherit;border:0;border-radius:12px;padding:11px 20px;font-size:15px;font-weight:bold;color:#10283d;background:#f3c259;cursor:pointer;min-width:110px}
+    button.secondary{background:#d4f4ec} button.active{outline:3px solid white;outline-offset:1px}
+    #feedback{font-size:13px;line-height:1.6;text-align:center;margin-top:11px;min-height:38px}
+    .hint{font-size:11px;color:#d3dee7;text-align:center;margin:7px 0 0}
+    .help{position:fixed;left:12px;top:82px;z-index:12;background:#102b42d9;color:white;padding:8px 10px;border-radius:10px;font-size:11px;max-width:180px;line-height:1.5;text-align:right}
+    .help a{color:#ffd577} .a-enter-vr{display:none}
+  </style>
+</head>
+<body>
+  <div class="bar"><strong>شرح تفاعلي بالواقع المعزز: خوارزمية النجاح والرسوب</strong><small>نموذج أولي لبيئة تعلم مهارات تصميم الخوارزميات وتنفيذها – C++</small></div>
+  <div class="help">وجّهي الكاميرا نحو البطاقة المطبوعة أو صورتها على شاشة أخرى، ثم اختاري إحدى الدرجتين.</div>
+  <div class="panel">
+    <div class="status" id="status">جاري تحميل الكاميرا... وجّهيها نحو البطاقة</div>
+    <p class="intro">اختاري درجة الطالب، وتوقعي مسار الشرط <b dir="ltr">grade &gt;= 50</b></p>
+    <div class="actions"><button id="grade75">درجة 75</button><button class="secondary" id="grade40">درجة 40</button></div>
+    <div id="feedback">اختاري درجة لمشاهدة المسار المعزز وشرح النتيجة.</div>
+    <p class="hint">هذا المشهد يوضح منطق الخوارزمية، ولا يشغّل كود C++ فعليًا.</p>
+  </div>
+  <a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; maxTrack: 1; filterMinCF: 0.0001; filterBeta: 0.01" embedded color-space="sRGB" renderer="colorManagement: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+    <a-assets></a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+      <!-- Graph is anchored slightly in front of the physical card -->
+      <a-plane color="#102c4b" opacity="0.92" width="1.02" height="0.65" position="0 0 0.045" material="transparent:true;side:double"></a-plane>
+      <a-text value="ALGORITHM  |  IF / ELSE" align="center" color="#ffd77f" width="1.6" position="0 0.27 0.065"></a-text>
+      <a-box color="#e5f6f8" width="0.40" height="0.095" depth="0.014" position="0 0.12 0.072"></a-box>
+      <a-text id="gradeLabel" value="grade = ?" align="center" color="#142940" width="1.2" position="0 0.102 0.086"></a-text>
+      <a-text value="grade >= 50 ?" align="center" color="#ffffff" width="1.55" position="0 -0.015 0.078"></a-text>
+      <a-plane id="yesBranch" color="#3d5867" opacity="0.8" width="0.43" height="0.09" position="-0.24 -0.19 0.079"></a-plane>
+      <a-plane id="noBranch" color="#3d5867" opacity="0.8" width="0.43" height="0.09" position="0.24 -0.19 0.079"></a-plane>
+      <a-text id="passLabel" value="YES: PASS" align="center" color="#ffffff" width="1.2" position="-0.24 -0.213 0.09"></a-text>
+      <a-text id="failLabel" value="NO: FAIL" align="center" color="#ffffff" width="1.2" position="0.24 -0.213 0.09"></a-text>
+    </a-entity>
+  </a-scene>
+  <script>
+    const target=document.getElementById('target');
+    const status=document.getElementById('status');
+    const feedback=document.getElementById('feedback');
+    const yes=document.getElementById('yesBranch');
+    const no=document.getElementById('noBranch');
+    const gradeLabel=document.getElementById('gradeLabel');
+    const b75=document.getElementById('grade75');const b40=document.getElementById('grade40');
+    target.addEventListener('targetFound',()=>{status.textContent='✓ تم التعرف على البطاقة، اختاري درجة لمشاهدة المسار';});
+    target.addEventListener('targetLost',()=>{status.textContent='حرّكي الكاميرا حتى تظهر البطاقة كاملة مجددًا';});
+    document.querySelector('a-scene').addEventListener('arError',()=>{status.textContent='تعذر تشغيل الكاميرا؛ افتحي الصفحة عبر HTTPS واسمحي بإذن الكاميرا';});
+    function setGrade(n){
+      let pass=n>=50;
+      gradeLabel.setAttribute('value','grade = '+n);
+      yes.setAttribute('color',pass?'#17b978':'#3d5867');
+      no.setAttribute('color',!pass?'#e97364':'#3d5867');
+      yes.setAttribute('animation__pulse','property: scale; from: 1 1 1; to: 1.06 1.06 1; dur: 600; dir: alternate; loop: true; enabled: '+pass);
+      no.setAttribute('animation__pulse','property: scale; from: 1 1 1; to: 1.06 1.06 1; dur: 600; dir: alternate; loop: true; enabled: '+(!pass));
+      b75.classList.toggle('active',n===75);b40.classList.toggle('active',n===40);
+      feedback.textContent=pass?'الدرجة '+n+' تحقق الشرط (أكبر من أو تساوي 50)، فيسلك البرنامج فرع YES ويعرض «ناجح».':'الدرجة '+n+' لا تحقق الشرط، فيسلك البرنامج فرع NO ويعرض «راسب».';
+    }
+    b75.addEventListener('click',()=>setGrade(75));b40.addEventListener('click',()=>setGrade(40));
+    setGrade(75);
+  </script>
+</body>
+</html>
