@@ -1,62 +1,83 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تجربة الواقع المعزز | تتبع خوارزمية If / Else</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر الخوارزميات | تجربة الواقع المعزز</title>
 <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <style>
-:root{--navy:#10283e;--gold:#f5c45d;--teal:#0e9095}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff;background:#101b2b}a-scene{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:0!important}a-scene canvas{width:100%!important;height:100%!important;display:block}.a-enter-vr{display:none!important}
-header{position:fixed;top:0;right:0;left:0;z-index:20;background:linear-gradient(100deg,#143651,#087c84);padding:11px 16px 12px;text-align:center;box-shadow:0 3px 22px #0007}header strong{font-size:14px;display:block}header small{font-size:10px;color:#d7edf0;display:block;margin-top:4px}.tip{position:fixed;top:75px;right:10px;z-index:21;max-width:185px;padding:8px 10px;border-radius:10px;background:#102b42df;font-size:11px;line-height:1.6}.panel{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:9px;right:9px;max-width:540px;margin:auto;z-index:25;padding:13px 14px;border-radius:18px;border:1px solid #9cb8c366;background:#10283eee;box-shadow:0 8px 30px #0009;backdrop-filter:blur(9px)}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{border:1px solid #7ba9b0;color:#d7f8ee;border-radius:99px;padding:4px 9px;font-size:10px;white-space:nowrap}#cameraStatus{font-size:10px;color:#ffdf9d;flex:1;text-align:right}h2{font-size:17px;margin:10px 0 6px}.lead{line-height:1.7;font-size:12px;margin:0 0 10px;color:#e2eff3}.row{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}input{height:42px;background:#ecf8fa;border:2px solid #73b6bf;border-radius:10px;color:#10283e;font-size:20px;width:108px;text-align:center;font-weight:bold}button{border:0;border-radius:11px;background:var(--gold);color:#10283e;font-family:inherit;font-weight:bold;min-height:40px;padding:9px 13px;font-size:13px;cursor:pointer}button.alt{background:#d1eff1}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}#message{min-height:37px;font-size:12px;line-height:1.7;text-align:center;margin-top:10px}#stepCounter{font-size:11px;color:#ffe19b;text-align:center;margin-top:6px}#lessonProgress{height:5px;border-radius:20px;background:#35536a;margin:9px 0;overflow:hidden}#progressFill{width:0%;background:linear-gradient(90deg,#05a8a6,#ffcd68);height:100%;transition:width .35s}.hidden{display:none!important}.smallnote{font-size:10px;color:#c1d7da;text-align:center;margin:9px 0 0}#reset{background:none;border:1px solid #7897a9;color:#e6f5f9;min-height:30px;padding:4px 9px;font-size:11px} .choices button{min-width:117px}@media(max-width:380px){.panel{padding:10px}.tip{max-width:144px;font-size:10px}header strong{font-size:12px}h2{font-size:15px}}
+:root{--navy:#10283e;--teal:#17b5b1;--gold:#f5c45d;--ink:#eaf6f7;--muted:#afc7d1}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#081522;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+a-scene{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;z-index:0!important}a-scene canvas{display:block;width:100%!important;height:100%!important}.a-enter-vr{display:none!important}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 9px;background:linear-gradient(180deg,rgba(6,23,38,.91),rgba(6,23,38,.64));gap:10px;pointer-events:none}.brand{font-size:12px;font-weight:700}.sub{font-size:10px;color:#c3d8dc;margin-top:4px}.live{font-size:10px;border-radius:24px;padding:7px 9px;background:#314658;white-space:nowrap}.live.ok{background:#096658}
+.scan{position:fixed;top:31%;left:50%;transform:translate(-50%,-50%);width:min(77vw,360px);height:min(61vw,270px);border:1px solid #ffffff55;border-radius:22px;z-index:2;pointer-events:none;transition:opacity .2s}.scan:before,.scan:after{content:'';position:absolute;border-color:#f7d173;border-style:solid;width:34px;height:34px}.scan:before{top:-2px;right:-2px;border-width:4px 4px 0 0;border-radius:7px 7px 0 0}.scan:after{bottom:-2px;left:-2px;border-width:0 0 4px 4px;border-radius:0 0 7px 7px}.scan.found{opacity:0}
+.helper{position:fixed;top:calc(88px + env(safe-area-inset-top));right:50%;transform:translateX(50%);max-width:88vw;z-index:29;padding:7px 12px;border-radius:30px;font-size:11px;text-align:center;background:#0c2036c9;color:#eaf6fa;pointer-events:none}
+.dock{position:fixed;z-index:40;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:520px;margin:auto;border:1px solid #88a7b355;background:#0d2639ef;border-radius:19px;padding:10px 12px;box-shadow:0 12px 44px #000a;backdrop-filter:blur(12px)}.dockhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.dockhead strong{font-size:13px}.pill{border-radius:20px;background:#1d5260;color:#d8ffff;padding:5px 9px;font-size:10px}.toggle{background:transparent;border:1px solid #75939d;color:white;border-radius:9px;padding:6px 10px;font-size:12px;cursor:pointer}.progress{height:4px;border-radius:8px;background:#395264;margin-top:9px;overflow:hidden}.progress i{display:block;background:linear-gradient(90deg,#00b6ab,#f7ca63);height:100%;width:0;transition:width .3s}.expanded{margin-top:11px}.expanded[hidden]{display:none!important}h2{font-size:15px;margin:0 0 7px}p{font-size:12px;line-height:1.7;color:#d2e2e9;margin:7px 0 10px}.controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.controls input{width:95px;padding:8px;text-align:center;border:2px solid #78c8c5;border-radius:10px;background:#f4ffff;font-weight:bold;font-size:17px;color:#10283e}.controls button,.primary{padding:10px 14px;min-height:40px;border:0;border-radius:11px;font-weight:bold;font-family:inherit;font-size:12px;background:#f5c45d;color:#122b3b;cursor:pointer}.controls button.alt,.alt{background:#dbf2f0;color:#10283e}.controls button:focus-visible,.toggle:focus-visible{outline:3px solid #fff}.feedback{font-size:12px;line-height:1.7;color:#fbdfaa;text-align:center;margin-top:9px;min-height:20px}.code{background:#061827;border:1px solid #486675;color:#d5efec;padding:9px;border-radius:10px;font:12px/1.65 monospace;direction:ltr;text-align:left;white-space:pre;overflow:auto}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.ghost{background:transparent;border:1px solid #82a0aa;border-radius:9px;padding:7px 10px;color:white;font:11px Tahoma,Arial;cursor:pointer}.footnote{color:#a7c0c8;font-size:10px}.hidden{display:none!important}
+@media(max-width:390px){.brand{font-size:11px}.dock{left:8px;right:8px;padding:9px}.dockhead strong{font-size:12px}.helper{font-size:10px}}
 </style>
 </head>
 <body>
-<header><strong>مختبر الواقع المعزز: تتبّع خوارزمية النجاح والرسوب</strong><small>نموذج تجريبي للبحث — If / Else بلغة C++</small></header>
-<div class="tip">وجّهي الكاميرا نحو بطاقة MindAR نفسها. خطوات التنفيذ تظهر فوق البطاقة، ويمكنك تجربة الأنشطة من الأسفل.</div>
-<section class="panel" aria-label="النشاط التفاعلي">
-<div class="topline"><span id="cameraStatus">جاري تشغيل الكاميرا…</span><span class="pill" id="stagePill">1 / 4: المدخلات</span><button id="reset" type="button">إعادة البدء ↻</button></div>
-<div id="lessonProgress"><div id="progressFill"></div></div>
-<div id="phaseInput"><h2>1. اختاري قيمة المتغيّر grade</h2><p class="lead">اكتبي درجة من 0 إلى 100، ثم ابدئي تتبّع تنفيذ الخوارزمية.</p><div class="row"><label for="gradeInput">الدرجة</label><input id="gradeInput" type="number" min="0" max="100" step="1" value="75" inputmode="numeric"><button id="startBtn">ابدئي التتبع</button></div></div>
-<div id="phasePredict" class="hidden"><h2>2. توقّعي نتيجة الشرط</h2><p class="lead">عندما تكون <b dir="ltr" id="shownGrade">grade = 75</b>، هل التعبير <b dir="ltr">grade &gt;= 50</b> صحيح؟</p><div class="row choices"><button id="guessYes">نعم (YES)</button><button class="alt" id="guessNo">لا (NO)</button></div></div>
-<div id="phaseTrace" class="hidden"><h2>3. شاهدي التنفيذ خطوة بخطوة</h2><p class="lead">اضغطي «الخطوة التالية» وانتقلي من المدخلات إلى الشرط ثم المسار الصحيح فوق البطاقة.</p><div class="row"><button id="nextStep">الخطوة التالية ←</button></div><div id="stepCounter">الخطوة 0 من 4</div></div>
-<div id="phaseResult" class="hidden"><h2 id="resultTitle">4. النتيجة</h2><p class="lead" id="resultText"></p><div class="row"><button id="tryAgain">جربي درجة أخرى</button></div></div>
-<div id="message" role="status" aria-live="polite">لنبدأ باختيار درجة، ثم توقّع مسار الخوارزمية.</div><p class="smallnote">هذه محاكاة لمنطق C++ وليست مترجمًا فعليًا للأكواد.</p>
+<div class="top"><div><div class="brand">مختبر الخوارزميات • واقع معزز</div><div class="sub">نشاط: تتبّع قرار If / Else</div></div><div class="live" id="live">جارٍ فتح الكاميرا</div></div>
+<div class="scan" id="scan"></div><div class="helper" id="helper">وجّهي الكاميرا نحو بطاقة الخوارزمية، ثم ابتعدي قليلًا حتى تظهر كاملة</div>
+<section class="dock" aria-label="لوحة النشاط التفاعلي">
+ <div class="dockhead"><span class="pill" id="stepPill">المرحلة 1 / 4</span><strong id="dockTitle">اختاري درجة الطالب</strong><button class="toggle" id="toggle" aria-expanded="false" aria-controls="expanded">فتح النشاط ▴</button></div>
+ <div class="progress"><i id="progress"></i></div>
+ <div class="expanded" id="expanded" hidden>
+  <div id="phaseInput"><h2>1. إدخال البيانات</h2><p>اكتبي درجة من 0 إلى 100 لبدء التنفيذ.</p><div class="controls"><label for="grade">الدرجة</label><input type="number" id="grade" min="0" max="100" step="1" value="75" inputmode="numeric"><button id="start">ابدئي</button></div></div>
+  <div id="phasePredict" class="hidden"><h2>2. توقّعي القرار</h2><p>هل الشرط <b dir="ltr">grade ≥ 50</b> صحيح لهذه الدرجة؟</p><div class="controls"><button id="yes">نعم — TRUE</button><button class="alt" id="no">لا — FALSE</button></div></div>
+  <div id="phaseTrace" class="hidden"><h2>3. تتبّع المسار</h2><p>شاهدي المربع المضيء في الواقع المعزز، ثم تقدّمي خطوة بخطوة.</p><div class="controls"><button id="next">الخطوة التالية</button><span class="pill" id="traceCount">0 / 3</span></div></div>
+  <div id="phaseResult" class="hidden"><h2 id="result">4. النتيجة</h2><p id="explanation"></p><div class="controls"><button id="again">جرّبي درجة أخرى</button><button class="alt" id="showCode">إظهار كود C++</button></div><pre class="code hidden" id="cpp">if (grade >= 50) {
+  cout &lt;&lt; "Pass";
+} else {
+  cout &lt;&lt; "Fail";
+}</pre></div>
+  <div class="feedback" id="feedback" role="status">ابدئي النشاط لتتبّع تنفيذ الخوارزمية.</div><div class="footer"><button class="ghost" id="restart">↻ إعادة</button><span class="footnote">محاكاة توضيحية وليست تشغيلًا فعليًا لكود C++</span></div>
+ </div>
 </section>
 <a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; maxTrack: 1;" embedded color-space="sRGB" renderer="colorManagement: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
 <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 <a-entity id="target" mindar-image-target="targetIndex: 0">
-<a-plane color="#102b44" opacity="0.96" width="1.01" height="0.72" position="0 0 0.035" material="transparent: true; side: double"></a-plane>
-<a-text value="IF / ELSE  |  TRACE" align="center" color="#f5c45d" width="1.45" position="0 0.282 0.061"></a-text>
-<a-plane id="inputBox" color="#4a7580" width="0.46" height="0.10" position="0 0.155 0.064"></a-plane>
-<a-text id="inputText" value="grade = ?" align="center" color="#ffffff" width="1.28" position="0 0.137 0.078"></a-text>
-<a-entity id="flowTop" visible="false"><a-plane color="#8ceee3" width="0.014" height="0.085" position="0 0.069 0.077"></a-plane><a-triangle color="#8ceee3" vertex-a="-0.025 -0.001 0" vertex-b="0.025 -0.001 0" vertex-c="0 -0.039 0" position="0 0.032 0.078"></a-triangle></a-entity>
-<a-plane id="conditionBox" color="#426279" width="0.58" height="0.12" position="0 -0.034 0.061"></a-plane>
-<a-text value="grade >= 50 ?" align="center" color="#ffffff" width="1.5" position="0 -0.058 0.08"></a-text>
-<a-plane id="yesBranch" color="#47616f" width="0.42" height="0.11" position="-0.245 -0.23 0.064"></a-plane>
-<a-plane id="noBranch" color="#47616f" width="0.42" height="0.11" position="0.245 -0.23 0.064"></a-plane>
-<a-text value="YES : PASS" align="center" color="#ffffff" width="1.12" position="-0.245 -0.254 0.082"></a-text>
-<a-text value="NO : FAIL" align="center" color="#ffffff" width="1.12" position="0.245 -0.254 0.082"></a-text>
-<a-entity id="traceDot" visible="false" position="0 0.155 0.11"><a-sphere radius="0.033" color="#ffda6d" animation="property: scale; from: 1 1 1; to: 1.22 1.22 1.22; dur: 550; dir: alternate; loop: true"></a-sphere></a-entity>
-<a-text id="arCaption" value="CHOOSE A GRADE" align="center" color="#ffdb86" width="1.35" position="0 -0.325 0.07"></a-text>
-</a-entity></a-scene>
+ <a-plane width="1.12" height="0.77" position="0 0 0.025" color="#0c2438" opacity="0.89" material="transparent: true; side: double"></a-plane>
+ <a-plane width="1.07" height="0.72" position="0 0 0.03" color="#d4bb78" opacity="0.16" material="transparent: true; side: double; wireframe: true"></a-plane>
+ <a-text value="IF / ELSE  |  FLOW LAB" align="center" color="#ffdc89" width="1.64" position="0 0.30 0.075"></a-text>
+ <a-box id="inputBox" width="0.47" height="0.105" depth="0.026" color="#426979" position="0 0.164 0.075" material="metalness:0.15;roughness:0.5"></a-box>
+ <a-text id="inputLabel" value="grade = ?" align="center" color="#ffffff" width="1.33" position="0 0.135 0.099"></a-text>
+ <a-plane id="edge1" width="0.014" height="0.075" color="#6b8a98" position="0 0.073 0.082"></a-plane>
+ <a-triangle color="#93dee0" vertex-a="-0.020 0 0" vertex-b="0.020 0 0" vertex-c="0 -0.03 0" position="0 0.026 0.087"></a-triangle>
+ <a-box id="decision" width="0.56" height="0.12" depth="0.028" color="#4e6e7d" position="0 -0.025 0.079"></a-box>
+ <a-text value="grade >= 50 ?" color="#ffffff" width="1.44" align="center" position="0 -0.052 0.108"></a-text>
+ <a-plane id="leftPath" width="0.016" height="0.073" color="#597b87" position="-0.24 -0.124 0.084" rotation="0 0 -46"></a-plane>
+ <a-plane id="rightPath" width="0.016" height="0.073" color="#597b87" position="0.24 -0.124 0.084" rotation="0 0 46"></a-plane>
+ <a-box id="passBox" width="0.43" height="0.114" depth="0.028" color="#44616d" position="-0.27 -0.231 0.08"></a-box>
+ <a-box id="failBox" width="0.43" height="0.114" depth="0.028" color="#44616d" position="0.27 -0.231 0.08"></a-box>
+ <a-text value="YES: PASS" width="1.17" align="center" color="white" position="-0.27 -0.260 0.104"></a-text>
+ <a-text value="NO: FAIL" width="1.17" align="center" color="white" position="0.27 -0.260 0.104"></a-text>
+ <a-sphere id="cursor" radius="0.038" position="0 0.164 0.145" color="#ffce63" visible="false" animation="property: scale; from: 1 1 1; to: 1.18 1.18 1.18; loop: true; dir: alternate; dur: 650"></a-sphere>
+ <a-text id="arStatus" value="ENTER A GRADE" color="#f8db9c" width="1.48" align="center" position="0 -0.339 0.085"></a-text>
+</a-entity>
+</a-scene>
 <script>
-(function(){
-const $=id=>document.getElementById(id);let grade=75,guess=null,traceStep=0,stage='input',tracked=false;
-const phases={input:'phaseInput',predict:'phasePredict',trace:'phaseTrace',result:'phaseResult'};
-const pill={input:'1 / 4: المدخلات',predict:'2 / 4: التوقع',trace:'3 / 4: التنفيذ',result:'4 / 4: النتيجة'};
-function setMessage(msg){$('message').textContent=msg}
-function setScene(input,condition,branch,dot,caption){$('inputBox').setAttribute('color',input?'#0cae9b':'#4a7580');$('conditionBox').setAttribute('color',condition?'#edab3c':'#426279');$('yesBranch').setAttribute('color',branch==='yes'?'#0eae78':'#47616f');$('noBranch').setAttribute('color',branch==='no'?'#e77668':'#47616f');$('flowTop').setAttribute('visible',condition||branch!==null);$('traceDot').setAttribute('visible',dot!==null);if(dot!==null){$('traceDot').setAttribute('animation__move','property: position; from: '+$('traceDot').getAttribute('position').x+' '+$('traceDot').getAttribute('position').y+' 0.11; to: '+dot[0]+' '+dot[1]+' 0.11; dur: 420; easing: easeInOutSine');$('traceDot').setAttribute('position',`${dot[0]} ${dot[1]} 0.11`)}$('arCaption').setAttribute('value',caption)}
-function stageTo(s){stage=s;Object.keys(phases).forEach(k=>$(phases[k]).classList.toggle('hidden',k!==s));$('stagePill').textContent=pill[s];$('progressFill').style.width=({input:0,predict:25,trace:50,result:100}[s])+'%'}
-function reset(){grade=75;guess=null;traceStep=0;$('gradeInput').value='75';$('inputText').setAttribute('value','grade = ?');setScene(false,false,null,null,'CHOOSE A GRADE');stageTo('input');setMessage('اختاري درجة ثم توقّعي نتيجة الشرط قبل رؤية مسار التنفيذ.')}
-$('startBtn').addEventListener('click',()=>{const raw=$('gradeInput').value.trim(),v=Number(raw);if(raw===''||!Number.isInteger(v)||v<0||v>100){setMessage('من فضلك اكتبي عددًا صحيحًا من 0 إلى 100.');return}grade=v;guess=null;$('shownGrade').textContent='grade = '+grade;$('inputText').setAttribute('value','grade = '+grade);setScene(true,false,null,[0,0.155],'INPUT: '+grade);stageTo('predict');setMessage('فكّري: هل '+grade+' أكبر من أو يساوي 50؟')});
-function prediction(val){guess=val;let actual=grade>=50;traceStep=0;stageTo('trace');setScene(true,false,null,[0,0.155],'PREDICTION SAVED');setMessage(guess===actual?'توقّعك صحيح! دلوقتي نتابع خطوات التنفيذ.':'توقّعك غير صحيح، ولا مشكلة. تابعي التنفيذ واكتشفي السبب.');$('nextStep').textContent='الخطوة التالية ←';$('stepCounter').textContent='الخطوة 0 من 4'}
-$('guessYes').addEventListener('click',()=>prediction(true));$('guessNo').addEventListener('click',()=>prediction(false));
-$('nextStep').addEventListener('click',()=>{if(stage!=='trace')return;traceStep++;const pass=grade>=50;if(traceStep===1){setScene(true,false,null,[0,0.155],'1. READ INPUT');setMessage('الخطوة 1: قراءة القيمة المدخلة grade = '+grade+'.')}else if(traceStep===2){setScene(true,true,null,[0,-0.034],'2. CHECK CONDITION');setMessage('الخطوة 2: حساب الشرط '+grade+' >= 50، وقيمته '+(pass?'صحيح (TRUE)':'خطأ (FALSE)')+'.')}else if(traceStep===3){setScene(true,true,pass?'yes':'no',[pass?-0.245:0.245,-0.23],pass?'3. YES BRANCH':'3. NO BRANCH');setMessage('الخطوة 3: الانتقال إلى فرع '+(pass?'YES لأن الشرط صحيح.':'NO لأن الشرط خطأ.'))}else{setScene(true,true,pass?'yes':'no',[pass?-0.245:0.245,-0.23],pass?'RESULT: PASS':'RESULT: FAIL');stageTo('result');$('resultTitle').textContent=pass?'4. النتيجة: ناجح ✓':'4. النتيجة: راسب';$('resultText').textContent='القيمة '+grade+' '+(pass?'تحقق':'لا تحقق')+' الشرط grade >= 50؛ لذلك يصل التنفيذ إلى فرع '+(pass?'YES ويعرض «ناجح».':'NO ويعرض «راسب».');setMessage('انتهى التتبّع. جربي الآن درجة 50 لاختبار حالة الحد الفاصل.')}if(stage==='trace'){$('stepCounter').textContent='الخطوة '+traceStep+' من 4';$('progressFill').style.width=(50+traceStep*12.5)+'%'}});
-$('reset').addEventListener('click',reset);$('tryAgain').addEventListener('click',reset);
-$('target').addEventListener('targetFound',()=>{tracked=true;$('cameraStatus').textContent='✓ تم التعرف على البطاقة'});
-$('target').addEventListener('targetLost',()=>{tracked=false;$('cameraStatus').textContent='وجّهي الكاميرا نحو البطاقة مجددًا'});
-document.querySelector('a-scene').addEventListener('arError',()=>{$('cameraStatus').textContent='تعذّر تشغيل الكاميرا: تأكدي من HTTPS وإذن الكاميرا'});
-reset();
+(()=>{
+const get=id=>document.getElementById(id);let currentGrade=75,stage='input',traceStep=0,prediction=null;
+const phases=['input','predict','trace','result'];const titles={input:'اختاري درجة الطالب',predict:'توقّعي نتيجة الشرط',trace:'شاهدي مسار التنفيذ',result:'النتيجة والتفسير'};
+function openDock(open){get('expanded').hidden=!open;get('toggle').textContent=open?'تصغير ▾':'فتح النشاط ▴';get('toggle').setAttribute('aria-expanded',String(open));}
+get('toggle').addEventListener('click',()=>openDock(get('expanded').hidden));
+function updateStage(name){stage=name;phases.forEach(p=>get('phase'+p[0].toUpperCase()+p.slice(1)).classList.toggle('hidden',p!==name));get('dockTitle').textContent=titles[name];get('stepPill').textContent='المرحلة '+(phases.indexOf(name)+1)+' / 4';get('progress').style.width=({input:0,predict:25,trace:50,result:100}[name])+'%'}
+function say(text){get('feedback').textContent=text}
+function color(id,v){get(id).setAttribute('color',v)}
+function marker(x,y,visible=true){get('cursor').setAttribute('position',`${x} ${y} 0.145`);get('cursor').setAttribute('visible',visible)}
+function sceneState(step){const pass=currentGrade>=50;color('inputBox',step>=1?'#16b9ad':'#426979');color('decision',step>=2?'#f1b644':'#4e6e7d');color('passBox',step>=3&&pass?'#0ea978':'#44616d');color('failBox',step>=3&&!pass?'#ed7165':'#44616d');color('leftPath',step>=3&&pass?'#43dec0':'#597b87');color('rightPath',step>=3&&!pass?'#ff9c8c':'#597b87');get('inputLabel').setAttribute('value',step>=1?'grade = '+currentGrade:'grade = ?');marker(step===1?0:step===2?0:(pass?-.27:.27),step===1?.164:step===2?-.025:-.231,step>0);get('arStatus').setAttribute('value',step===0?'ENTER A GRADE':step===1?'1. READ INPUT':step===2?'2. TEST CONDITION':pass?'3. PASS':'3. FAIL')}
+function reset(){currentGrade=75;traceStep=0;prediction=null;get('grade').value='75';get('cpp').classList.add('hidden');updateStage('input');sceneState(0);say('اكتبي درجة من 0 إلى 100، وبعدها ابدئي النشاط.')}
+get('start').addEventListener('click',()=>{const raw=get('grade').value,v=Number(raw);if(raw.trim()===''||!Number.isInteger(v)||v<0||v>100){say('اكتبي درجة صحيحة من 0 إلى 100.');return}currentGrade=v;sceneState(1);updateStage('predict');say('قبل ما تشوفي الإجابة: هل الدرجة تحقق الشرط؟')});
+function guess(value){prediction=value;traceStep=0;sceneState(1);updateStage('trace');get('traceCount').textContent='0 / 3';say('تم تسجيل توقعك. اضغطي الخطوة التالية لمشاهدة التنفيذ.')}
+get('yes').addEventListener('click',()=>guess(true));get('no').addEventListener('click',()=>guess(false));
+get('next').addEventListener('click',()=>{traceStep=Math.min(3,traceStep+1);sceneState(traceStep);get('traceCount').textContent=traceStep+' / 3';const pass=currentGrade>=50;if(traceStep===1)say('الخطوة الأولى: قراءة الدرجة '+currentGrade+'.');else if(traceStep===2)say('الخطوة الثانية: فحص '+currentGrade+' ≥ 50، والشرط '+(pass?'صحيح':'خطأ')+'.');else{updateStage('result');get('result').textContent=pass?'4. النتيجة: ناجح ✓':'4. النتيجة: راسب';get('explanation').textContent='وصل التنفيذ إلى فرع '+(pass?'YES':'NO')+' لأن '+currentGrade+(pass?' تحقق':' لا تحقق')+' الشرط grade ≥ 50.';say(prediction===pass?'إجابتك التوقعية صحيحة!':'كانت توقعاتك مختلفة عن النتيجة؛ راجعي مقارنة الدرجة بالعدد 50.')}});
+get('again').addEventListener('click',reset);get('restart').addEventListener('click',reset);get('showCode').addEventListener('click',()=>get('cpp').classList.toggle('hidden'));
+get('target').addEventListener('targetFound',()=>{get('live').textContent='✓ تم التعرف على البطاقة';get('live').classList.add('ok');get('scan').classList.add('found');get('helper').textContent='المخطط ظاهر على البطاقة. افتحي النشاط من الشريط السفلي.'});
+get('target').addEventListener('targetLost',()=>{get('live').textContent='ابحثي عن البطاقة';get('live').classList.remove('ok');get('scan').classList.remove('found');get('helper').textContent='وجّهي الكاميرا نحو البطاقة كاملة، وابتعدي عنها قليلًا'});
+document.querySelector('a-scene').addEventListener('arError',()=>{get('live').textContent='مشكلة بالكاميرا';get('helper').textContent='تأكدي من فتح الصفحة عبر HTTPS والسماح للكاميرا'});
+reset();openDock(false);
 })();
 </script>
-</body></html>
+</body>
+</html>
